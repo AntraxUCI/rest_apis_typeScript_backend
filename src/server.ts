@@ -27,7 +27,11 @@ conectDB()
 const server = express()
 //Permitir conexiones
 const corsOptions : CorsOptions = {
+
     origin : function(origin, callback){
+
+        console.log('Origin:', origin)
+        console.log('FRONTEND_URL:', process.env.FRONTEND_URL)
         if(origin === process.env.FRONTEND_URL){
             callback(null, true)
         }else{
